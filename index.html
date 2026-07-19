@@ -11,21 +11,79 @@
 <body>
 
     <div class="editor-container">
-        <h2>Isi Data Diri Anda</h2>
+        <h2>Isi Data Diri Anda (ATS-Friendly)</h2>
         
-        <label>Nama Lengkap</label>
-        <input type="text" id="input-name" value="Adi Pratamajaya" oninput="updateCV()">
+        <!-- CONTACT INFORMATION -->
+        <fieldset>
+            <legend><strong>Informasi Kontak</strong></legend>
+            <label>Nama Lengkap</label>
+            <input type="text" id="input-name" value="Adi Pratamajaya" oninput="updateCV()">
 
-        <label>Posisi Pekerjaan</label>
-        <input type="text" id="input-job" value="Warehouse Operations & SAP ERP Specialist" oninput="updateCV()">
+            <label>Email</label>
+            <input type="email" id="input-email" value="adi.pratamajaya@email.com" oninput="updateCV()">
 
-        <label>Ringkasan Profil</label>
-        <textarea id="input-summary" rows="4" oninput="updateCV()">Profesional berpengalaman dalam administrasi produksi dan manajemen operasional gudang...</textarea>
+            <label>Nomor Telepon</label>
+            <input type="tel" id="input-phone" value="+62 812 3456 7890" oninput="updateCV()">
 
-        <label>Pengalaman Kerja</label>
-        <textarea id="input-experience" rows="6" oninput="updateCV()">- Mengelola inventory dan pergerakan material.
-- Mengoperasikan sistem SAP S/4HANA (EWM & MM) untuk optimalisasi gudang.
-- Mengawasi proses in-bound dan out-bound logistik.</textarea>
+            <label>Kota/Lokasi</label>
+            <input type="text" id="input-location" value="Jakarta, Indonesia" oninput="updateCV()">
+        </fieldset>
+
+        <!-- PROFESSIONAL TITLE -->
+        <fieldset>
+            <legend><strong>Posisi Profesional</strong></legend>
+            <label>Posisi Pekerjaan Target</label>
+            <input type="text" id="input-job" value="Warehouse Operations & SAP ERP Specialist" oninput="updateCV()">
+        </fieldset>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <fieldset>
+            <legend><strong>Ringkasan Profil</strong></legend>
+            <label>Ringkasan Profil (2-3 baris)</label>
+            <textarea id="input-summary" rows="4" oninput="updateCV()">Profesional berpengalaman 8+ tahun dalam administrasi produksi dan manajemen operasional gudang. Ahli dalam sistem SAP S/4HANA, inventory management, dan optimalisasi logistik. Track record meningkatkan efisiensi warehouse hingga 40%.</textarea>
+        </fieldset>
+
+        <!-- WORK EXPERIENCE -->
+        <fieldset>
+            <legend><strong>Pengalaman Kerja</strong></legend>
+            <label>Pengalaman Kerja (Format: Posisi | Perusahaan | Tanggal | Pencapaian dengan metrics)</label>
+            <textarea id="input-experience" rows="8" oninput="updateCV()">Warehouse Operations Manager | PT Logistik Maju | Jan 2021 - Present
+- Mengelola inventory senilai 50 miliar rupiah dengan akurasi 99.8%
+- Mengoperasikan sistem SAP S/4HANA (EWM & MM) untuk optimalisasi gudang
+- Meningkatkan efisiensi picking & packing sebesar 35% melalui process improvement
+- Memimpin tim 25 orang di 3 shift operation
+- Mengurangi biaya logistik sebesar 28% per tahun
+
+Logistics Coordinator | PT Distribusi Utama | Aug 2018 - Dec 2020
+- Mengawasi proses in-bound dan out-bound logistik 500+ shipment/bulan
+- Mengimplementasikan WMS baru yang meningkatkan throughput 40%
+- Koordinasi dengan 15+ supplier dan customer secara bersamaan</textarea>
+        </fieldset>
+
+        <!-- EDUCATION -->
+        <fieldset>
+            <legend><strong>Pendidikan</strong></legend>
+            <label>Pendidikan (Format: Gelar | Universitas | Tahun Lulus)</label>
+            <textarea id="input-education" rows="4" oninput="updateCV()">S1 Manajemen Logistik | Universitas Indonesia | 2018
+D3 Administrasi Bisnis | Politeknik Negeri Jakarta | 2015</textarea>
+        </fieldset>
+
+        <!-- SKILLS -->
+        <fieldset>
+            <legend><strong>Keahlian/Skills</strong></legend>
+            <label>Skills (Pisahkan dengan koma, prioritaskan keywords industri)</label>
+            <textarea id="input-skills" rows="4" oninput="updateCV()">SAP S/4HANA (EWM, MM, WM), Warehouse Management System (WMS), Inventory Management, Logistics Coordination, Supply Chain Optimization, Process Improvement (Lean, Six Sigma), MS Excel, Oracle Database, Forklift Operation, Safety Management, Team Leadership, ERP Systems, Data Analysis</textarea>
+        </fieldset>
+
+        <!-- CERTIFICATIONS -->
+        <fieldset>
+            <legend><strong>Sertifikasi (Opsional)</strong></legend>
+            <label>Sertifikasi</label>
+            <textarea id="input-certifications" rows="3" oninput="updateCV()">Certified SAP Associate - Warehouse Management (2022)
+Six Sigma Green Belt - PT Logistik Maju (2021)
+Forklift Safety Certificate - BNSP (2020)</textarea>
+        </fieldset>
+
     </div>
 
 
@@ -33,18 +91,39 @@
         <button class="btn-download" onclick="downloadPDF()">⬇️ Generate & Download PDF</button>
         
         <div id="cv-kertas">
+            <!-- HEADER -->
             <h1 id="cv-name">Adi Pratamajaya</h1>
-            <div id="cv-job">Warehouse Operations & SAP ERP Specialist</div>
+            <div id="cv-job" style="font-weight: bold; font-size: 1.2em; margin-bottom: 5px;">Warehouse Operations & SAP ERP Specialist</div>
+            <div id="cv-contact" style="font-size: 0.95em; margin-bottom: 15px;">
+                <span id="cv-email">adi.pratamajaya@email.com</span> | 
+                <span id="cv-phone">+62 812 3456 7890</span> | 
+                <span id="cv-location">Jakarta, Indonesia</span>
+            </div>
 
-            <div class="cv-section-title">Profil Ringkas</div>
-            <div id="cv-summary" class="cv-text">Profesional berpengalaman dalam administrasi produksi dan manajemen operasional gudang...</div>
+            <!-- PROFESSIONAL SUMMARY -->
+            <div class="cv-section-title">PROFESSIONAL SUMMARY</div>
+            <div id="cv-summary" class="cv-text">Profesional berpengalaman 8+ tahun dalam administrasi produksi dan manajemen operasional gudang...</div>
 
-            <div class="cv-section-title">Pengalaman Kerja Terkini</div>
-            <div id="cv-experience" class="cv-text">- Mengelola inventory dan pergerakan material.
-- Mengoperasikan sistem SAP S/4HANA (EWM & MM) untuk optimalisasi gudang.
-- Mengawasi proses in-bound dan out-bound logistik.</div>
+            <!-- WORK EXPERIENCE -->
+            <div class="cv-section-title">WORK EXPERIENCE</div>
+            <div id="cv-experience" class="cv-text">Warehouse Operations Manager | PT Logistik Maju | Jan 2021 - Present
+- Mengelola inventory senilai 50 miliar rupiah dengan akurasi 99.8%
+- Mengoperasikan sistem SAP S/4HANA (EWM & MM) untuk optimalisasi gudang</div>
+
+            <!-- EDUCATION -->
+            <div class="cv-section-title">EDUCATION</div>
+            <div id="cv-education" class="cv-text">S1 Manajemen Logistik | Universitas Indonesia | 2018</div>
+
+            <!-- SKILLS -->
+            <div class="cv-section-title">SKILLS</div>
+            <div id="cv-skills" class="cv-text">SAP S/4HANA (EWM, MM, WM), Warehouse Management System (WMS), Inventory Management, Logistics Coordination</div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="cv-section-title">CERTIFICATIONS</div>
+            <div id="cv-certifications" class="cv-text">Certified SAP Associate - Warehouse Management (2022)</div>
         </div>
     </div>
-    <script src="script/script.js"></script>
+
+    <script src="js/program.js"></script>
 </body>
 </html>
