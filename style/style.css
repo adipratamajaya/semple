@@ -1,45 +1,45 @@
 :root {
-    --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
-    --sidebar-bg: #102a43;
-    --input-bg: #243b53;
-    --input-border: #334e68;
-    --text-light: #f0f4f8;
-    --text-muted: #9fb3c8;
-    --accent-blue: #338ede;
-    --accent-blue-hover: #2368a2;
+    --bg-gradient: linear-gradient(135deg, #222831 0%, #393E46 100%);
+    --sidebar-bg: #222831;
+    --input-bg: #393E46;
+    --input-border: #00ADB5;
+    --text-light: #EEEEEE;
+    --text-muted: #EEEEEE;
+    --accent-blue: #00ADB5;
+    --accent-blue-hover: #018b95;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-body { background: var(--bg-gradient); min-height: 100vh; color: #333; }
+body { background: var(--bg-gradient); min-height: 100vh; color: var(--text-light); }
 
-header { background: rgba(255, 255, 255, 0.95); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);}
+header { background: #222831; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 173, 181, 0.15); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);}
 
 /* Penyesuaian Logo Kustom */
 .logo { display: flex; align-items: center; gap: 15px; }
 .logo-img { height: 45px; } /* Sesuaikan tinggi agar serasi */
-.logo-text { font-size: 24px; font-weight: 800; color: #102a43; } /* Teks utama gelap di header terang */
-.logo-text span { color: var(--accent-blue); /* Teks aksen biru */ }
+.logo-text { font-size: 24px; font-weight: 800; color: var(--text-light); }
+.logo-text span { color: var(--accent-blue); }
 
 .workspace { display: flex; padding: 30px 40px; gap: 40px; max-width: 1600px; margin: 0 auto; }
 
 /* EDITOR SIDEBAR (Tetap Keren & Modern) */
-.editor-sidebar { flex: 1; max-width: 550px; background: var(--sidebar-bg); border-radius: 16px; padding: 30px; color: var(--text-light); box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: fit-content; max-height: 85vh; overflow-y: auto; }
+.editor-sidebar { flex: 1; max-width: 550px; background: var(--sidebar-bg); border-radius: 16px; padding: 30px; color: var(--text-light); box-shadow: 0 10px 30px rgba(0,0,0,0.2); height: fit-content; max-height: 85vh; overflow-y: auto; }
 .editor-sidebar::-webkit-scrollbar { width: 8px; }
-.editor-sidebar::-webkit-scrollbar-thumb { background: #334e68; border-radius: 4px; }
+.editor-sidebar::-webkit-scrollbar-thumb { background: #00ADB5; border-radius: 4px; }
 
-.sidebar-title { font-size: 20px; font-weight: 700; margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 10px; color: #fff;}
+.sidebar-title { font-size: 20px; font-weight: 700; margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 10px; color: var(--text-light); }
 
 .form-group { margin-bottom: 15px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
-.form-group input, .form-group textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; padding: 10px 12px; color: var(--text-light); font-size: 13px; outline: none; transition: border-color 0.3s; resize: vertical; }
-.form-group input:focus, .form-group textarea:focus { border-color: var(--accent-blue); }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-light); }
+.form-group input, .form-group textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; padding: 10px 12px; color: var(--text-light); font-size: 13px; outline: none; transition: border-color 0.3s, background-color 0.3s; resize: vertical; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--accent-blue); background: rgba(0, 173, 181, 0.08); }
 
 .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .experience-block { background: #1a365d; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #2a4365; position: relative; }
 
 .btn-add { background: transparent; color: var(--accent-blue); border: 1px dashed var(--accent-blue); padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; margin-bottom: 20px; transition: 0.3s; }
-.btn-add:hover { background: rgba(51, 142, 222, 0.1); }
-.btn-remove { position: absolute; top: 10px; right: 10px; background: #e53e3e; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+.btn-add:hover { background: rgba(0, 173, 181, 0.12); }
+.btn-remove { position: absolute; top: 10px; right: 10px; background: var(--sidebar-bg); color: var(--text-light); border: 1px solid var(--accent-blue); border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
 
 /* PREVIEW AREA */
 .preview-area { flex: 1.2; display: flex; flex-direction: column; align-items: center; }
@@ -49,32 +49,33 @@ header { background: rgba(255, 255, 255, 0.95); padding: 15px 40px; display: fle
    DESAIN KERTAS ATS FRIENDLY (STRICT) 
    ========================================= */
 #cv-render-area { 
-    background: white; 
+    background: #222831; 
     width: 100%; 
     aspect-ratio: 1 / 1.4142; 
     padding: 25mm 20mm; /* Margin standar dokumen */
     box-sizing: border-box;
-    color: #000; /* Teks murni hitam */
+    color: var(--text-light);
     font-family: Arial, Helvetica, sans-serif; /* Font paling aman untuk ATS */
     line-height: 1.4;
 }
 
 .ats-header { text-align: center; margin-bottom: 20px; }
 #cv-name { font-size: 24px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
-#cv-contact { font-size: 12px; color: #333; }
+#cv-contact { font-size: 12px; color: var(--text-light); }
 
 .ats-section { margin-bottom: 15px; }
 .ats-section-title { 
     font-size: 13px; 
     font-weight: bold; 
     text-transform: uppercase; 
-    border-bottom: 1px solid #000; /* Garis pemisah tegas hitam putih */
+    border-bottom: 1px solid #00ADB5; 
     padding-bottom: 3px;
     margin-bottom: 8px;
     letter-spacing: 0.5px;
+    color: var(--text-light);
 }
 
-.ats-text { font-size: 11px; white-space: pre-line; text-align: justify; }
+.ats-text { font-size: 11px; white-space: pre-line; text-align: justify; color: var(--text-light);} 
 
 .ats-exp-item { margin-bottom: 12px; }
 .ats-exp-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; }
