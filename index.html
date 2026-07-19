@@ -3,107 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resumate - ATS Friendly CV Builder</title>
+    <title>CV ATS Friendly Gratis - Pembuat CV ATS</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     
-    <style>
-        :root {
-            --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
-            --sidebar-bg: #102a43;
-            --input-bg: #243b53;
-            --input-border: #334e68;
-            --text-light: #f0f4f8;
-            --text-muted: #9fb3c8;
-            --accent-blue: #338ede;
-            --accent-blue-hover: #2368a2;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-        body { background: var(--bg-gradient); min-height: 100vh; color: #333; }
-
-        header { background: rgba(255, 255, 255, 0.95); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.05);}
-        .logo { font-size: 24px; font-weight: 800; color: #102a43; }
-        .logo span { color: var(--accent-blue); }
-        
-        .workspace { display: flex; padding: 30px 40px; gap: 40px; max-width: 1600px; margin: 0 auto; }
-
-        /* EDITOR SIDEBAR (Tetap Keren & Modern) */
-        .editor-sidebar { flex: 1; max-width: 550px; background: var(--sidebar-bg); border-radius: 16px; padding: 30px; color: var(--text-light); box-shadow: 0 10px 30px rgba(0,0,0,0.1); height: fit-content; max-height: 85vh; overflow-y: auto; }
-        .editor-sidebar::-webkit-scrollbar { width: 8px; }
-        .editor-sidebar::-webkit-scrollbar-thumb { background: #334e68; border-radius: 4px; }
-
-        .sidebar-title { font-size: 20px; font-weight: 700; margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 10px; color: #fff;}
-
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
-        .form-group input, .form-group textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; padding: 10px 12px; color: var(--text-light); font-size: 13px; outline: none; transition: border-color 0.3s; resize: vertical; }
-        .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-blue); }
-
-        .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .experience-block { background: #1a365d; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #2a4365; position: relative; }
-        
-        .btn-add { background: transparent; color: var(--accent-blue); border: 1px dashed var(--accent-blue); padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; margin-bottom: 20px; transition: 0.3s; }
-        .btn-add:hover { background: rgba(51, 142, 222, 0.1); }
-        .btn-remove { position: absolute; top: 10px; right: 10px; background: #e53e3e; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
-
-        /* PREVIEW AREA */
-        .preview-area { flex: 1.2; display: flex; flex-direction: column; align-items: center; }
-        .cv-paper-shadow-wrapper { filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); width: 100%; max-width: 210mm; margin-bottom: 30px; }
-        
-        /* =========================================
-           DESAIN KERTAS ATS FRIENDLY (STRICT) 
-           ========================================= */
-        #cv-render-area { 
-            background: white; 
-            width: 100%; 
-            aspect-ratio: 1 / 1.4142; 
-            padding: 25mm 20mm; /* Margin standar dokumen */
-            box-sizing: border-box;
-            color: #000; /* Teks murni hitam */
-            font-family: Arial, Helvetica, sans-serif; /* Font paling aman untuk ATS */
-            line-height: 1.4;
-        }
-
-        /* Header (Nama & Kontak) */
-        .ats-header { text-align: center; margin-bottom: 20px; }
-        #cv-name { font-size: 24px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
-        #cv-contact { font-size: 12px; color: #333; }
-
-        /* Section Global */
-        .ats-section { margin-bottom: 15px; }
-        .ats-section-title { 
-            font-size: 13px; 
-            font-weight: bold; 
-            text-transform: uppercase; 
-            border-bottom: 1px solid #000; /* Garis pemisah tegas */
-            padding-bottom: 3px;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-        
-        /* Teks Paragraf & List */
-        .ats-text { font-size: 11px; white-space: pre-line; text-align: justify; }
-        
-        /* Pengalaman Kerja */
-        .ats-exp-item { margin-bottom: 12px; }
-        .ats-exp-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; }
-        .ats-exp-subheader { display: flex; justify-content: space-between; font-size: 11px; font-style: italic; margin-bottom: 4px; }
-        .ats-exp-details { font-size: 11px; margin-left: 15px; } /* Indentasi untuk bullet points */
-        .ats-exp-details ul { padding-left: 15px; margin-top: 3px; }
-        .ats-exp-details li { margin-bottom: 3px; text-align: left;}
-
-        /* CTA Button */
-        .btn-download { background: var(--accent-blue); color: white; border: none; padding: 16px 40px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; width: 100%; max-width: 210mm; transition: 0.3s; }
-        .btn-download:hover { background: var(--accent-blue-hover); transform: translateY(-2px); }
-
-        @media (max-width: 900px) { .workspace { flex-direction: column; } .editor-sidebar { max-width: 100%; max-height: none;} }
-    </style>
+    <link rel="stylesheet" href="style/style.css">
 </head>
-<body onload="updateCV()">
+<body>
 
     <header>
-        <div class="logo">RESU<span>MATE</span> - ATS Edition</div>
+        <div class="logo">
+            <img src="logo.png" alt="CV ATS Friendly Gratis Logo" class="logo-img">
+            <div class="logo-text">CV ATS <span>Friendly Gratis</span></div>
+        </div>
     </header>
 
     <div class="workspace">
@@ -113,7 +25,7 @@
             
             <div class="form-group">
                 <label>Nama Lengkap (Sesuai KTP/Profesional)</label>
-                <input type="text" id="input-name" value="adi pratamajaya" oninput="updateCV()">
+                <input type="text" id="input-name" value="Adi Pratamajaya" oninput="updateCV()">
             </div>
             
             <div class="exp-grid">
@@ -159,9 +71,7 @@
                     </div>
                     <div class="form-group">
                         <label>Detail Pekerjaan (Gunakan format bullet: - teks...)</label>
-                        <textarea class="exp-details" rows="4" oninput="updateCV()">- Menjalankan proses in-bound dan out-bound logistik dengan efisiensi tinggi.
-- Memastikan akurasi bin configuration di dalam warehouse.
-- Berpartisipasi aktif dalam implementasi SAP EWM AMIM-WM-WM First Mile.</textarea>
+                        <textarea class="exp-details" rows="4" oninput="updateCV()">- Menjalankan proses in-bound dan out-bound logistik dengan efisiensi tinggi.\n- Memastikan akurasi bin configuration di dalam warehouse.\n- Berpartisipasi aktif dalam implementasi SAP EWM AMIM-WM-WM First Mile.</textarea>
                     </div>
                 </div>
                 
@@ -183,8 +93,7 @@
                     </div>
                     <div class="form-group">
                         <label>Detail Pekerjaan (Gunakan format bullet: - teks...)</label>
-                        <textarea class="exp-details" rows="3" oninput="updateCV()">- Merekapitulasi data keluar masuk barang secara harian.
-- Melakukan stock opname rutin untuk mencocokkan data sistem dan fisik.</textarea>
+                        <textarea class="exp-details" rows="3" oninput="updateCV()">- Merekapitulasi data keluar masuk barang secara harian.\n- Melakukan stock opname rutin untuk mencocokkan data sistem dan fisik.</textarea>
                     </div>
                 </div>
             </div>
@@ -201,7 +110,6 @@
             <div class="cv-paper-shadow-wrapper">
                 
                 <div id="cv-render-area">
-                    
                     <div class="ats-header">
                         <h1 id="cv-name"></h1>
                         <div id="cv-contact"></div>
@@ -226,7 +134,6 @@
                         <div class="ats-section-title">Skills & Competencies</div>
                         <div id="cv-skills" class="ats-text"></div>
                     </div>
-
                 </div>
             </div>
 
@@ -234,114 +141,6 @@
         </div>
     </div>
 
-    <script>
-        function tambahPengalaman() {
-            const container = document.getElementById('experience-container');
-            const blokBaru = document.createElement('div');
-            blokBaru.className = 'experience-block';
-            
-            blokBaru.innerHTML = `
-                <button class="btn-remove" onclick="hapusPengalaman(this)">Hapus</button>
-                <div class="form-group">
-                    <label>Nama Perusahaan</label>
-                    <input type="text" class="exp-company" placeholder="Contoh: PT ABC" oninput="updateCV()">
-                </div>
-                <div class="exp-grid">
-                    <div class="form-group">
-                        <label>Jabatan / Posisi</label>
-                        <input type="text" class="exp-title" placeholder="Contoh: Staff Gudang" oninput="updateCV()">
-                    </div>
-                    <div class="form-group">
-                        <label>Periode (Bulan Tahun)</label>
-                        <input type="text" class="exp-date" placeholder="Mar 2024 - Saat ini" oninput="updateCV()">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Detail Pekerjaan (Awali dengan tanda strip '-')</label>
-                    <textarea class="exp-details" rows="3" placeholder="- Mengatur stok barang...&#10;- Melakukan stock opname..." oninput="updateCV()"></textarea>
-                </div>
-            `;
-            container.appendChild(blokBaru);
-            updateCV(); 
-        }
-
-        function hapusPengalaman(tombol) {
-            tombol.parentElement.remove();
-            updateCV(); 
-        }
-
-        // Mengubah teks list (menggunakan tanda strip '-') menjadi tag HTML <ul> dan <li> agar rapi di ATS
-        function formatBullets(text) {
-            if (!text) return '';
-            const lines = text.split('\n');
-            let html = '<ul>';
-            lines.forEach(line => {
-                if(line.trim().startsWith('-')) {
-                    html += `<li>${line.replace('-', '').trim()}</li>`;
-                } else if (line.trim() !== '') {
-                    html += `<li>${line.trim()}</li>`;
-                }
-            });
-            html += '</ul>';
-            return html;
-        }
-
-        function updateCV() {
-            document.getElementById('cv-name').innerText = document.getElementById('input-name').value;
-            
-            // Menggabungkan Email dan Telepon
-            const email = document.getElementById('input-email').value;
-            const phone = document.getElementById('input-phone').value;
-            document.getElementById('cv-contact').innerText = `${email} | ${phone}`;
-
-            document.getElementById('cv-summary').innerText = document.getElementById('input-summary').value;
-            document.getElementById('cv-education').innerText = document.getElementById('input-education').value;
-            document.getElementById('cv-skills').innerText = document.getElementById('input-skills').value;
-            
-            const cvExpContainer = document.getElementById('cv-experience-list');
-            cvExpContainer.innerHTML = ''; 
-            
-            const formPengalaman = document.querySelectorAll('.experience-block');
-            
-            formPengalaman.forEach(blok => {
-                const company = blok.querySelector('.exp-company').value;
-                const title = blok.querySelector('.exp-title').value;
-                const date = blok.querySelector('.exp-date').value;
-                const details = formatBullets(blok.querySelector('.exp-details').value);
-
-                if (title || company || details) {
-                    // Struktur baku ATS: Perusahaan - Tanggal, Jabatan di bawahnya
-                    cvExpContainer.innerHTML += `
-                        <div class="ats-exp-item">
-                            <div class="ats-exp-header">
-                                <span>${company}</span>
-                                <span>${date}</span>
-                            </div>
-                            <div class="ats-exp-subheader">
-                                <span>${title}</span>
-                            </div>
-                            <div class="ats-exp-details">${details}</div>
-                        </div>
-                    `;
-                }
-            });
-        }
-
-        function downloadPDF() {
-            const element = document.getElementById('cv-render-area');
-            let namaFile = document.getElementById('input-name').value.replace(/\s+/g, '_');
-            if(!namaFile) namaFile = "Resume";
-            
-            const options = {
-                margin:       0,
-                filename:     `CV_ATS_${namaFile}.pdf`,
-                image:        { type: 'jpeg', quality: 1 },
-                html2canvas:  { scale: 3, useCORS: true },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            };
-            
-            html2pdf().set(options).from(element).save();
-        }
-    </script>
+    <script src="js/program.js"></script>
 </body>
 </html>

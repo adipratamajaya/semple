@@ -1,138 +1,114 @@
-// 1. Fungsi untuk meng-update teks di kertas CV secara LIVE (Real-time)
-        function updateCV() {
-            // Informasi Kontak
-            document.getElementById('cv-name').innerText = document.getElementById('input-name').value || 'Nama Anda';
-            document.getElementById('cv-email').innerText = document.getElementById('input-email').value || 'email@contoh.com';
-            document.getElementById('cv-phone').innerText = document.getElementById('input-phone').value || '+62 XXX XXXX XXXX';
-            document.getElementById('cv-location').innerText = document.getElementById('input-location').value || 'Kota, Negara';
-            
-            // Posisi Profesional
-            document.getElementById('cv-job').innerText = document.getElementById('input-job').value || 'Posisi Anda';
-            
-            // Ringkasan Profil
-            document.getElementById('cv-summary').innerText = document.getElementById('input-summary').value || 'Tuliskan ringkasan profil...';
-            
-            // Pengalaman Kerja
-            document.getElementById('cv-experience').innerText = document.getElementById('input-experience').value || 'Tuliskan pengalaman...';
-            
-            // Pendidikan
-            document.getElementById('cv-education').innerText = document.getElementById('input-education').value || 'Tuliskan pendidikan...';
-            
-            // Skills
-            document.getElementById('cv-skills').innerText = document.getElementById('input-skills').value || 'Tuliskan skills...';
-            
-            // Sertifikasi
-            document.getElementById('cv-certifications').innerText = document.getElementById('input-certifications').value || 'Tuliskan sertifikasi...';
+// Render CV otomatis saat halaman pertama kali dimuat
+window.onload = updateCV;
+
+// Fungsi untuk menambah blok form pengalaman baru
+function tambahPengalaman() {
+    const container = document.getElementById('experience-container');
+    const blokBaru = document.createElement('div');
+    blokBaru.className = 'experience-block';
+    
+    blokBaru.innerHTML = `
+        <button class="btn-remove" onclick="hapusPengalaman(this)">Hapus</button>
+        <div class="form-group">
+            <label>Nama Perusahaan</label>
+            <input type="text" class="exp-company" placeholder="Contoh: PT ABC" oninput="updateCV()">
+        </div>
+        <div class="exp-grid">
+            <div class="form-group">
+                <label>Jabatan / Posisi</label>
+                <input type="text" class="exp-title" placeholder="Contoh: Staff Gudang" oninput="updateCV()">
+            </div>
+            <div class="form-group">
+                <label>Periode (Bulan Tahun)</label>
+                <input type="text" class="exp-date" placeholder="Mar 2024 - Saat ini" oninput="updateCV()">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Detail Pekerjaan (Awali dengan tanda strip '-')</label>
+            <textarea class="exp-details" rows="3" placeholder="- Mengatur stok barang...\\n- Melakukan stock opname..." oninput="updateCV()"></textarea>
+        </div>
+    `;
+    container.appendChild(blokBaru);
+    updateCV(); 
+}
+
+// Fungsi untuk menghapus blok form pengalaman
+function hapusPengalaman(tombol) {
+    tombol.parentElement.remove();
+    updateCV(); 
+}
+
+// Fungsi untuk mengubah teks biasa menjadi list HTML standar (bullet points)
+function formatBullets(text) {
+    if (!text) return '';
+    const lines = text.split('\n');
+    let html = '<ul>';
+    lines.forEach(line => {
+        if(line.trim().startsWith('-')) {
+            html += `<li>${line.replace('-', '').trim()}</li>`;
+        } else if (line.trim() !== '') {
+            html += `<li>${line.trim()}</li>`;
         }
+    });
+    html += '</ul>';
+    return html;
+}
 
-        // 2. Fungsi untuk toggle tema Light/Dark dengan device preference
-        function toggleTheme() {
-            const body = document.body;
-            const themeBtn = document.getElementById('theme-btn');
-            const currentTheme = body.getAttribute('data-theme');
-            
-            if (currentTheme === 'light') {
-                // Switch ke dark
-                body.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                themeBtn.innerText = '☀️ Light Theme';
-            } else if (currentTheme === 'dark') {
-                // Switch ke light
-                body.setAttribute('data-theme', 'light');
-                localStorage.setItem('theme', 'light');
-                themeBtn.innerText = '🌙 Dark Theme';
-            } else {
-                // Jika tidak ada manual override, gunakan device preference dan buat dark default
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (prefersDark) {
-                    body.setAttribute('data-theme', 'light');
-                    localStorage.setItem('theme', 'light');
-                    themeBtn.innerText = '🌙 Dark Theme';
-                } else {
-                    body.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                    themeBtn.innerText = '☀️ Light Theme';
-                }
-            }
+// Fungsi utama untuk menarik data dari form dan memindahkannya ke pratinjau CV
+function updateCV() {
+    document.getElementById('cv-name').innerText = document.getElementById('input-name').value;
+    
+    // Menggabungkan Email dan Telepon
+    const email = document.getElementById('input-email').value;
+    const phone = document.getElementById('input-phone').value;
+    document.getElementById('cv-contact').innerText = `${email} | ${phone}`;
+
+    document.getElementById('cv-summary').innerText = document.getElementById('input-summary').value;
+    document.getElementById('cv-education').innerText = document.getElementById('input-education').value;
+    document.getElementById('cv-skills').innerText = document.getElementById('input-skills').value;
+    
+    const cvExpContainer = document.getElementById('cv-experience-list');
+    cvExpContainer.innerHTML = ''; 
+    
+    const formPengalaman = document.querySelectorAll('.experience-block');
+    
+    formPengalaman.forEach(blok => {
+        const company = blok.querySelector('.exp-company').value;
+        const title = blok.querySelector('.exp-title').value;
+        const date = blok.querySelector('.exp-date').value;
+        const details = formatBullets(blok.querySelector('.exp-details').value);
+
+        if (title || company || details) {
+            // Struktur baku ATS: Perusahaan - Tanggal di satu baris, Jabatan di bawahnya
+            cvExpContainer.innerHTML += `
+                <div class="ats-exp-item">
+                    <div class="ats-exp-header">
+                        <span>${company}</span>
+                        <span>${date}</span>
+                    </div>
+                    <div class="ats-exp-subheader">
+                        <span>${title}</span>
+                    </div>
+                    <div class="ats-exp-details">${details}</div>
+                </div>
+            `;
         }
+    });
+}
 
-        // 3. Load tema dari localStorage atau gunakan device preference saat halaman dimuat
-        window.addEventListener('DOMContentLoaded', function() {
-            const body = document.body;
-            const themeBtn = document.getElementById('theme-btn');
-            const savedTheme = localStorage.getItem('theme');
-            
-            if (savedTheme) {
-                // Gunakan manual preference
-                body.setAttribute('data-theme', savedTheme);
-                themeBtn.innerText = savedTheme === 'light' ? '🌙 Dark Theme' : '☀️ Light Theme';
-            } else {
-                // Gunakan device preference, tidak perlu set data-theme (CSS media query akan handle)
-                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                themeBtn.innerText = prefersDark ? '☀️ Light Theme' : '🌙 Dark Theme';
-            }
-
-            updateCV();
-
-            // Listen untuk perubahan device preference jika tidak ada manual override
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-                if (!localStorage.getItem('theme')) {
-                    // Hanya update jika user belum membuat manual preference
-                    themeBtn.innerText = e.matches ? '☀️ Light Theme' : '🌙 Dark Theme';
-                }
-            });
-        });
-
-        // 4. Fungsi untuk memuat data dari API eksternal
-        async function loadProfileFromAPI() {
-            const apiStatus = document.getElementById('api-status');
-            const apiURL = 'https://example.com/api/cv'; // Ganti dengan endpoint API Anda
-
-            apiStatus.innerText = 'Memuat data dari API...';
-            try {
-                const response = await fetch(apiURL);
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status} - ${response.statusText}`);
-                }
-
-                const data = await response.json();
-                populateFormFromApi(data);
-                apiStatus.innerText = 'Data API berhasil dimuat.';
-            } catch (error) {
-                console.error('API load failed:', error);
-                apiStatus.innerText = `Gagal memuat data API: ${error.message}`;
-            }
-        }
-
-        function populateFormFromApi(data) {
-            if (data.name) document.getElementById('input-name').value = data.name;
-            if (data.email) document.getElementById('input-email').value = data.email;
-            if (data.phone) document.getElementById('input-phone').value = data.phone;
-            if (data.location) document.getElementById('input-location').value = data.location;
-            if (data.job) document.getElementById('input-job').value = data.job;
-            if (data.summary) document.getElementById('input-summary').value = data.summary;
-            if (data.experience) document.getElementById('input-experience').value = data.experience;
-            if (data.education) document.getElementById('input-education').value = data.education;
-            if (data.skills) {
-                document.getElementById('input-skills').value = Array.isArray(data.skills) ? data.skills.join(', ') : data.skills;
-            }
-            if (data.certifications) document.getElementById('input-certifications').value = data.certifications;
-            updateCV();
-        }
-
-        // 5. Fungsi untuk mengubah HTML kertas CV menjadi PDF
-        function downloadPDF() {
-            const elemenCV = document.getElementById('cv-kertas');
-            
-            // Konfigurasi PDF
-            const opsi = {
-                margin:       0,
-                filename:     'CV_Saya.pdf',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { scale: 2 }, // Scale 2 agar teks PDF tidak blur/pecah
-                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
-            };
-            
-            // Perintah dari library html2pdf untuk memproses dan mengunduh
-            html2pdf().set(opsi).from(elemenCV).save();
-        }
+// Fungsi untuk mengekspor desain HTML menjadi file PDF standar A4
+function downloadPDF() {
+    const element = document.getElementById('cv-render-area');
+    let namaFile = document.getElementById('input-name').value.replace(/\s+/g, '_');
+    if(!namaFile) namaFile = "Resume";
+    
+    const options = {
+        margin:       0,
+        filename:     `CV_ATS_${namaFile}.pdf`,
+        image:        { type: 'jpeg', quality: 1 },
+        html2canvas:  { scale: 3, useCORS: true }, // Skala tinggi (3) agar teks super tajam
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    };
+    
+    html2pdf().set(options).from(element).save();
+}
