@@ -1,7 +1,7 @@
-// Render CV otomatis saat halaman pertama kali dimuat
+// Memastikan CV langsung terender secara real-time saat halaman web dimuat
 window.onload = updateCV;
 
-// Fungsi untuk menambah blok form pengalaman baru
+// Fungsi untuk menambahkan blok formulir pengalaman baru secara dinamis
 function tambahPengalaman() {
     const container = document.getElementById('experience-container');
     const blokBaru = document.createElement('div');
@@ -25,20 +25,20 @@ function tambahPengalaman() {
         </div>
         <div class="form-group">
             <label>Detail Pekerjaan (Awali dengan tanda strip '-')</label>
-            <textarea class="exp-details" rows="3" placeholder="- Mengatur stok barang...\\n- Melakukan stock opname..." oninput="updateCV()"></textarea>
+            <textarea class="exp-details" rows="3" placeholder="- Mengatur stok barang...\n- Melakukan stock opname..." oninput="updateCV()"></textarea>
         </div>
     `;
     container.appendChild(blokBaru);
     updateCV(); 
 }
 
-// Fungsi untuk menghapus blok form pengalaman
+// Fungsi untuk menghapus salah satu blok pengalaman yang diinginkan
 function hapusPengalaman(tombol) {
     tombol.parentElement.remove();
     updateCV(); 
 }
 
-// Fungsi untuk mengubah teks biasa menjadi list HTML standar (bullet points)
+// Fungsi parser untuk merubah teks tanda '-' menjadi tag list bullet HTML (ul/li) agar ramap di ATS
 function formatBullets(text) {
     if (!text) return '';
     const lines = text.split('\n');
@@ -54,11 +54,11 @@ function formatBullets(text) {
     return html;
 }
 
-// Fungsi utama untuk menarik data dari form dan memindahkannya ke pratinjau CV
+// Fungsi utama sinkronisasi data dari editor inputan ke pratinjau lembar CV
 function updateCV() {
     document.getElementById('cv-name').innerText = document.getElementById('input-name').value;
     
-    // Menggabungkan Email dan Telepon
+    // Gabungkan Email dan Kontak Telepon menjadi satu baris terpisah pipa '|'
     const email = document.getElementById('input-email').value;
     const phone = document.getElementById('input-phone').value;
     document.getElementById('cv-contact').innerText = `${email} | ${phone}`;
@@ -70,6 +70,7 @@ function updateCV() {
     const cvExpContainer = document.getElementById('cv-experience-list');
     cvExpContainer.innerHTML = ''; 
     
+    // Ambil seluruh blok pengalaman kerja aktif yang ada di editor kiri
     const formPengalaman = document.querySelectorAll('.experience-block');
     
     formPengalaman.forEach(blok => {
@@ -79,7 +80,7 @@ function updateCV() {
         const details = formatBullets(blok.querySelector('.exp-details').value);
 
         if (title || company || details) {
-            // Struktur baku ATS: Perusahaan - Tanggal di satu baris, Jabatan di bawahnya
+            // Struktur layout data kerja murni standar kelulusan robot ATS
             cvExpContainer.innerHTML += `
                 <div class="ats-exp-item">
                     <div class="ats-exp-header">
@@ -96,7 +97,7 @@ function updateCV() {
     });
 }
 
-// Fungsi untuk mengekspor desain HTML menjadi file PDF standar A4
+// Fungsi ekspor berkas HTML lembar kerja menjadi dokumen PDF berkualitas tinggi
 function downloadPDF() {
     const element = document.getElementById('cv-render-area');
     let namaFile = document.getElementById('input-name').value.replace(/\s+/g, '_');
@@ -106,7 +107,7 @@ function downloadPDF() {
         margin:       0,
         filename:     `CV_ATS_${namaFile}.pdf`,
         image:        { type: 'jpeg', quality: 1 },
-        html2canvas:  { scale: 3, useCORS: true }, // Skala tinggi (3) agar teks super tajam
+        html2canvas:  { scale: 3, useCORS: true }, // Menggunakan skala 3 agar font dokumen tajam dan tidak pecah
         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
     

@@ -1,90 +1,143 @@
 :root {
-    --bg-gradient: linear-gradient(135deg, #222831 0%, #393E46 100%);
-    --sidebar-bg: #222831;
-    --input-bg: #393E46;
-    --input-border: #00ADB5;
-    --text-light: #EEEEEE;
-    --text-muted: #EEEEEE;
-    --accent-blue: #00ADB5;
-    --accent-blue-hover: #018b95;
+    /* Konfigurasi Palet Warna Kustom Baru */
+    --main-bg: #222831;         /* Latar belakang utama & navbar */
+    --text-light: #EEEEEE;      /* Semua warna teks antarmuka dashboard */
+    --sidebar-bg: #393E46;      /* Latar belakang kotak input editor */
+    --accent-teal: #00ADB5;     /* Warna aksen utama (Tombol & Judul Seksi) */
+    --accent-teal-hover: #008c93;
+    
+    /* Pengaturan input di dalam sidebar */
+    --input-bg: #222831;
+    --input-border: #4f5660;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
-body { background: var(--bg-gradient); min-height: 100vh; color: var(--text-light); }
+body { background: var(--main-bg); min-height: 100vh; color: var(--text-light); }
 
-header { background: #222831; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 173, 181, 0.15); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);}
+/* HEADER & NAVBAR */
+header { 
+    background: var(--main-bg); 
+    padding: 15px 40px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: 2px solid var(--sidebar-bg); 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+}
 
-/* Penyesuaian Logo Kustom */
-.logo { display: flex; align-items: center; gap: 15px; }
-.logo-img { height: 45px; } /* Sesuaikan tinggi agar serasi */
-.logo-text { font-size: 24px; font-weight: 800; color: var(--text-light); }
-.logo-text span { color: var(--accent-blue); }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-img { height: 40px; width: auto; object-fit: contain; } 
+.logo-text { font-size: 22px; font-weight: 800; color: var(--text-light); letter-spacing: 0.5px; } 
+.logo-text span { color: var(--accent-teal); }
 
 .workspace { display: flex; padding: 30px 40px; gap: 40px; max-width: 1600px; margin: 0 auto; }
 
-/* EDITOR SIDEBAR */
-.editor-sidebar { flex: 1; max-width: 550px; background: var(--sidebar-bg); border-radius: 16px; padding: 30px; color: var(--text-light); box-shadow: 0 10px 30px rgba(0,0,0,0.2); height: fit-content; max-height: 85vh; overflow-y: auto; }
+/* SIDEBAR FORM EDITOR (#393E46) */
+.editor-sidebar { 
+    flex: 1; 
+    max-width: 550px; 
+    background: var(--sidebar-bg); 
+    border-radius: 16px; 
+    padding: 30px; 
+    color: var(--text-light); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
+    height: fit-content; 
+    max-height: 85vh; 
+    overflow-y: auto; 
+}
 .editor-sidebar::-webkit-scrollbar { width: 8px; }
-.editor-sidebar::-webkit-scrollbar-thumb { background: #00ADB5; border-radius: 4px; }
+.editor-sidebar::-webkit-scrollbar-thumb { background: var(--main-bg); border-radius: 4px; }
 
-.sidebar-title { font-size: 20px; font-weight: 700; margin-bottom: 25px; border-left: 4px solid var(--accent-blue); padding-left: 10px; color: var(--text-light); }
+.sidebar-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; border-left: 4px solid var(--accent-teal); padding-left: 10px; color: var(--text-light);}
 
+/* ELEMEN INPUT DI DALAM FORM (#222831) */
 .form-group { margin-bottom: 15px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-light); }
-.form-group input, .form-group textarea { width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 8px; padding: 10px 12px; color: var(--text-light); font-size: 13px; outline: none; transition: border-color 0.3s, background-color 0.3s; resize: vertical; }
-.form-group input:focus, .form-group textarea:focus { border-color: var(--accent-blue); background: rgba(0, 173, 181, 0.08); }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #b9bbbe; }
+.form-group input, .form-group textarea { 
+    width: 100%; 
+    background: var(--input-bg); 
+    border: 1px solid var(--input-border); 
+    border-radius: 8px; 
+    padding: 10px 12px; 
+    color: var(--text-light); 
+    font-size: 13px; 
+    outline: none; 
+    transition: border-color 0.3s; 
+    resize: vertical; 
+}
+.form-group input:focus, .form-group textarea:focus { border-color: var(--accent-teal); }
 
 .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.experience-block { background: #1a365d; padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid #2a4365; position: relative; }
+.experience-block { background: rgba(0, 0, 0, 0.2); padding: 15px; border-radius: 10px; margin-bottom: 15px; border: 1px solid var(--input-border); position: relative; }
 
-.btn-add { background: transparent; color: var(--accent-blue); border: 1px dashed var(--accent-blue); padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; margin-bottom: 20px; transition: 0.3s; }
-.btn-add:hover { background: rgba(0, 173, 181, 0.12); }
-.btn-remove { position: absolute; top: 10px; right: 10px; background: var(--sidebar-bg); color: var(--text-light); border: 1px solid var(--accent-blue); border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
+/* TOMBOL AKSI EDITOR (TEAL) */
+.btn-add { background: transparent; color: var(--accent-teal); border: 1px dashed var(--accent-teal); padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; margin-bottom: 20px; transition: 0.3s; }
+.btn-add:hover { background: rgba(0, 173, 181, 0.1); }
+.btn-remove { position: absolute; top: 10px; right: 10px; background: #e53e3e; color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
 
-/* PREVIEW AREA */
+/* PRATINJAU / PREVIEW */
 .preview-area { flex: 1.2; display: flex; flex-direction: column; align-items: center; }
-.cv-paper-shadow-wrapper { filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); width: 100%; max-width: 210mm; margin-bottom: 30px; }
+.cv-paper-shadow-wrapper { filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5)); width: 100%; max-width: 210mm; margin-bottom: 30px; }
 
-/* =========================================
-   DESAIN KERTAS ATS FRIENDLY (STRICT) 
-   ========================================= */
+/* ============================================================================
+   KERTAS RENDER ATS-FRIENDLY (STRICT COMPLIANCE)
+   Kertas wajib dipertahankan PUTIH dan teks HITAM agar lolos deteksi sistem ATS.
+   ============================================================================ */
 #cv-render-area { 
-    background: #222831; 
+    background: white; 
     width: 100%; 
     aspect-ratio: 1 / 1.4142; 
-    padding: 25mm 20mm; /* Margin standar dokumen */
+    padding: 25mm 20mm; 
     box-sizing: border-box;
-    color: var(--text-light);
-    font-family: Arial, Helvetica, sans-serif; /* Font paling aman untuk ATS */
+    color: #000000; 
+    font-family: Arial, Helvetica, sans-serif; 
     line-height: 1.4;
 }
 
 .ats-header { text-align: center; margin-bottom: 20px; }
-#cv-name { font-size: 24px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
-#cv-contact { font-size: 12px; color: var(--text-light); }
+#cv-name { font-size: 24px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; color: #000000; }
+#cv-contact { font-size: 12px; color: #333333; }
 
 .ats-section { margin-bottom: 15px; }
 .ats-section-title { 
     font-size: 13px; 
     font-weight: bold; 
     text-transform: uppercase; 
-    border-bottom: 1px solid #00ADB5; 
+    border-bottom: 1px solid #000000; 
     padding-bottom: 3px;
     margin-bottom: 8px;
     letter-spacing: 0.5px;
-    color: var(--text-light);
+    color: #000000;
 }
 
-.ats-text { font-size: 11px; white-space: pre-line; text-align: justify; color: var(--text-light);} 
+.ats-text { font-size: 11px; white-space: pre-line; text-align: justify; color: #000000; }
 
 .ats-exp-item { margin-bottom: 12px; }
-.ats-exp-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; }
-.ats-exp-subheader { display: flex; justify-content: space-between; font-size: 11px; font-style: italic; margin-bottom: 4px; }
-.ats-exp-details { font-size: 11px; margin-left: 15px; }
+.ats-exp-header { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: #000000; }
+.ats-exp-subheader { display: flex; justify-content: space-between; font-size: 11px; font-style: italic; margin-bottom: 4px; color: #333333; }
+.ats-exp-details { font-size: 11px; margin-left: 15px; color: #000000; }
 .ats-exp-details ul { padding-left: 15px; margin-top: 3px; }
-.ats-exp-details li { margin-bottom: 3px; text-align: left;}
+.ats-exp-details li { margin-bottom: 3px; text-align: left; list-style-type: disc;}
 
-.btn-download { background: var(--accent-blue); color: white; border: none; padding: 16px 40px; font-size: 16px; font-weight: 700; border-radius: 10px; cursor: pointer; width: 100%; max-width: 210mm; transition: 0.3s; }
-.btn-download:hover { background: var(--accent-blue-hover); transform: translateY(-2px); }
+/* TOMBOL DOWNLOAD UTAMA WEBSITE (TEAL #00ADB5) */
+.btn-download { 
+    background: var(--accent-teal); 
+    color: var(--text-light); 
+    border: none; 
+    padding: 16px 40px; 
+    font-size: 16px; 
+    font-weight: 700; 
+    border-radius: 10px; 
+    cursor: pointer; 
+    width: 100%; 
+    max-width: 210mm; 
+    transition: 0.3s; 
+}
+.btn-download:hover { 
+    background: var(--accent-teal-hover); 
+    transform: translateY(-2px); 
+}
 
 @media (max-width: 900px) { .workspace { flex-direction: column; } .editor-sidebar { max-width: 100%; max-height: none;} }
