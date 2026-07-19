@@ -1,8 +1,70 @@
        /* **** */
+       :root {
+            --bg-primary: #222831;
+            --bg-secondary: #393E46;
+            --text-primary: #EEEEEE;
+            --text-secondary: #FFFFFF;
+            --label-color: #FFFFFF;
+            --input-bg: #222831;
+            --input-text: #EEEEEE;
+            --button-bg: #28a745;
+            --button-hover: #218838;
+       }
+
+       /* Default: Dark Theme */
+       @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-primary: #222831;
+                --bg-secondary: #393E46;
+                --text-primary: #EEEEEE;
+                --text-secondary: #FFFFFF;
+                --label-color: #FFFFFF;
+                --input-bg: #222831;
+                --input-text: #EEEEEE;
+            }
+       }
+
+       /* Light Theme from Device Preference */
+       @media (prefers-color-scheme: light) {
+            :root {
+                --bg-primary: #FFFFFF;
+                --bg-secondary: #F5F5F5;
+                --text-primary: #333333;
+                --text-secondary: #222222;
+                --label-color: #333333;
+                --input-bg: #FFFFFF;
+                --input-text: #333333;
+            }
+       }
+
+       /* Manual Override: Force Light Theme */
+       body[data-theme="light"] {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F5F5F5;
+            --text-primary: #333333;
+            --text-secondary: #222222;
+            --label-color: #333333;
+            --input-bg: #FFFFFF;
+            --input-text: #333333;
+       }
+
+       /* Manual Override: Force Dark Theme */
+       body[data-theme="dark"] {
+            --bg-primary: #222831;
+            --bg-secondary: #393E46;
+            --text-primary: #EEEEEE;
+            --text-secondary: #FFFFFF;
+            --label-color: #FFFFFF;
+            --input-bg: #222831;
+            --input-text: #EEEEEE;
+       }
+
        *{
             margin: 10px;
             padding: 10px;
             box-sizing: border-box;
+            color: var(--text-primary);
+            transition: background-color 0.3s, color 0.3s;
        }
        /* Desain dasar website */
         body { 
@@ -10,14 +72,20 @@
             margin: 0; 
             padding: 20px; 
             display: flex; /* Membuat form dan preview bersebelahan */
+            flex-direction: column; 
             gap: 30px; 
-            background: #f4f4f9; 
+            background: var(--bg-primary);
+        }
+
+        .main-content {
+            display: flex;
+            gap: 30px;
         }
         
         /* Area sebelah kiri (Formulir) */
         .editor-container { 
             flex: 1; 
-            background: white; 
+            background: var(--bg-secondary);
             padding: 25px; 
             border-radius: 8px; 
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
@@ -44,7 +112,7 @@
         }
 
         /* Desain elemen formulir */
-        label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; color: #333;}
+        label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; color: var(--label-color);}
         input, textarea { 
             width: 100%; 
             padding: 10px; 
@@ -52,12 +120,14 @@
             border-radius: 5px; 
             box-sizing: border-box; 
             font-family: inherit;
+            background-color: var(--input-bg);
+            color: var(--input-text);
         }
         
         /* Desain tombol */
         .btn-download { 
             padding: 12px 25px; 
-            background: #28a745; 
+            background: var(--button-bg);
             color: white; 
             border: none; 
             border-radius: 5px; 
@@ -68,10 +138,45 @@
             width: 100%;
             max-width: 210mm;
         }
-        .btn-download:hover { background: #218838; }
+        .btn-download:hover { background: var(--button-hover); }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            align-self: flex-end;
+        }
+        .theme-toggle:hover {
+            background: var(--button-hover);
+        }
 
         /* Desain teks di dalam CV (Tampilan yang akan di-PDF-kan) */
         #cv-name { font-size: 28px; margin: 0 0 5px 0; color: #222; text-transform: uppercase; }
         #cv-job { font-size: 18px; color: #555; margin-bottom: 20px; border-bottom: 2px solid #28a745; padding-bottom: 10px; }
+        #cv-contact { font-size: 0.95em; color: #555; }
         .cv-section-title { font-size: 16px; color: #222; margin-top: 25px; margin-bottom: 10px; font-weight: bold; text-transform: uppercase;}
         .cv-text { font-size: 14px; color: #444; line-height: 1.6; white-space: pre-line; }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: var(--text-secondary);
+        }
+        .header p {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 14px;
+        }

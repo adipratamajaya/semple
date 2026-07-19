@@ -25,6 +25,62 @@
             document.getElementById('cv-certifications').innerText = document.getElementById('input-certifications').value || 'Tuliskan sertifikasi...';
         }
 
+        // 2. Fungsi untuk toggle tema Light/Dark dengan device preference
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('theme-btn');
+            const currentTheme = body.getAttribute('data-theme');
+            
+            if (currentTheme === 'light') {
+                // Switch ke dark
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.innerText = '☀️ Light Theme';
+            } else if (currentTheme === 'dark') {
+                // Switch ke light
+                body.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                themeBtn.innerText = '🌙 Dark Theme';
+            } else {
+                // Jika tidak ada manual override, gunakan device preference dan buat dark default
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (prefersDark) {
+                    body.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                    themeBtn.innerText = '🌙 Dark Theme';
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('theme', 'dark');
+                    themeBtn.innerText = '☀️ Light Theme';
+                }
+            }
+        }
+
+        // 3. Load tema dari localStorage atau gunakan device preference saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+            const themeBtn = document.getElementById('theme-btn');
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme) {
+                // Gunakan manual preference
+                body.setAttribute('data-theme', savedTheme);
+                themeBtn.innerText = savedTheme === 'light' ? '🌙 Dark Theme' : '☀️ Light Theme';
+            } else {
+                // Gunakan device preference, tidak perlu set data-theme (CSS media query akan handle)
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                themeBtn.innerText = prefersDark ? '☀️ Light Theme' : '🌙 Dark Theme';
+            }
+
+            // Listen untuk perubahan device preference jika tidak ada manual override
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+                if (!localStorage.getItem('theme')) {
+                    // Hanya update jika user belum membuat manual preference
+                    themeBtn.innerText = e.matches ? '☀️ Light Theme' : '🌙 Dark Theme';
+                }
+            });
+        });
+
         // 2. Fungsi untuk mengubah HTML kertas CV menjadi PDF
         function downloadPDF() {
             const elemenCV = document.getElementById('cv-kertas');
