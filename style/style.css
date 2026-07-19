@@ -22,7 +22,7 @@ header { background: #222831; padding: 15px 40px; display: flex; justify-content
 
 .workspace { display: flex; padding: 30px 40px; gap: 40px; max-width: 1600px; margin: 0 auto; }
 
-/* EDITOR SIDEBAR (Tetap Keren & Modern) */
+/* EDITOR SIDEBAR */
 .editor-sidebar { flex: 1; max-width: 550px; background: var(--sidebar-bg); border-radius: 16px; padding: 30px; color: var(--text-light); box-shadow: 0 10px 30px rgba(0,0,0,0.2); height: fit-content; max-height: 85vh; overflow-y: auto; }
 .editor-sidebar::-webkit-scrollbar { width: 8px; }
 .editor-sidebar::-webkit-scrollbar-thumb { background: #00ADB5; border-radius: 4px; }
