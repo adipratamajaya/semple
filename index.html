@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website CV Maker Sederhana</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+    <div class="editor-container">
+        <h2>Isi Data Diri Anda</h2>
+        
+        <label>Nama Lengkap</label>
+        <input type="text" id="input-name" value="Adi Pratamajaya" oninput="updateCV()">
+
+        <label>Posisi Pekerjaan</label>
+        <input type="text" id="input-job" value="Warehouse Operations & SAP ERP Specialist" oninput="updateCV()">
+
+        <label>Ringkasan Profil</label>
+        <textarea id="input-summary" rows="4" oninput="updateCV()">Profesional berpengalaman dalam administrasi produksi dan manajemen operasional gudang...</textarea>
+
+        <label>Pengalaman Kerja</label>
+        <textarea id="input-experience" rows="6" oninput="updateCV()">- Mengelola inventory dan pergerakan material.
+- Mengoperasikan sistem SAP S/4HANA (EWM & MM) untuk optimalisasi gudang.
+- Mengawasi proses in-bound dan out-bound logistik.</textarea>
+    </div>
+
+
+    <div class="preview-container">
+        <button class="btn-download" onclick="downloadPDF()">⬇️ Generate & Download PDF</button>
+        
+        <div id="cv-kertas">
+            <h1 id="cv-name">Adi Pratamajaya</h1>
+            <div id="cv-job">Warehouse Operations & SAP ERP Specialist</div>
+
+            <div class="cv-section-title">Profil Ringkas</div>
+            <div id="cv-summary" class="cv-text">Profesional berpengalaman dalam administrasi produksi dan manajemen operasional gudang...</div>
+
+            <div class="cv-section-title">Pengalaman Kerja Terkini</div>
+            <div id="cv-experience" class="cv-text">- Mengelola inventory dan pergerakan material.
+- Mengoperasikan sistem SAP S/4HANA (EWM & MM) untuk optimalisasi gudang.
+- Mengawasi proses in-bound dan out-bound logistik.</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Fungsi untuk meng-update teks di kertas CV secara LIVE (Real-time)
+        function updateCV() {
+            // Mengambil apa yang diketik di form, lalu menempelkannya ke kertas CV
+            document.getElementById('cv-name').innerText = document.getElementById('input-name').value || 'Nama Anda';
+            document.getElementById('cv-job').innerText = document.getElementById('input-job').value || 'Posisi Anda';
+            document.getElementById('cv-summary').innerText = document.getElementById('input-summary').value || 'Tuliskan ringkasan profil...';
+            document.getElementById('cv-experience').innerText = document.getElementById('input-experience').value || 'Tuliskan pengalaman...';
+        }
+
+        // 2. Fungsi untuk mengubah HTML kertas CV menjadi PDF
+        function downloadPDF() {
+            // Pilih elemen mana yang mau dijadikan PDF (dalam hal ini id="cv-kertas")
+            const elemenCV = document.getElementById('cv-kertas');
+            
+            // Konfigurasi PDF
+            const opsi = {
+                margin:       0,
+                filename:     'CV_Saya.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 }, // Scale 2 agar teks PDF tidak blur/pecah
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            // Perintah dari library html2pdf untuk memproses dan mengunduh
+            html2pdf().set(opsi).from(elemenCV).save();
+        }
+    </script>
+
+</body>
+</html>
