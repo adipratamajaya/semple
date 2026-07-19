@@ -60,18 +60,19 @@
        }
 
        *{
-            margin: 10px;
-            padding: 10px;
             box-sizing: border-box;
-            color: var(--text-primary);
             transition: background-color 0.3s, color 0.3s;
+       }
+       body, h1, h2, h3, p, ul, li, fieldset, legend {
+            margin: 0;
+            padding: 0;
        }
        /* Desain dasar website */
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             margin: 0; 
             padding: 20px; 
-            display: flex; /* Membuat form dan preview bersebelahan */
+            display: flex;
             flex-direction: column; 
             gap: 30px; 
             background: var(--bg-primary);
@@ -80,32 +81,37 @@
         .main-content {
             display: flex;
             gap: 30px;
+            align-items: flex-start;
+            flex-wrap: wrap;
         }
-        
-        /* Area sebelah kiri (Formulir) */
+
         .editor-container { 
-            flex: 1; 
+            flex: 1 1 480px; 
             background: var(--bg-secondary);
             padding: 25px; 
             border-radius: 8px; 
             box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
-            height: fit-content;
+            min-width: 300px;
         }
-        
-        /* Area sebelah kanan (Preview & Tombol Download) */
+
+        .editor-container h2 {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+
         .preview-container { 
-            flex: 1; 
+            flex: 1 1 380px; 
             display: flex; 
             flex-direction: column; 
-            align-items: center; 
+            align-items: stretch; 
         }
-        
+
         /* Kertas CV (Ukuran A4) */
         #cv-kertas { 
             background: white; 
             width: 100%; 
-            max-width: 210mm; /* Lebar kertas A4 */
-            min-height: 297mm; /* Tinggi kertas A4 */
+            max-width: 100%;
+            min-height: auto;
             padding: 40px; 
             box-sizing: border-box; 
             box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
