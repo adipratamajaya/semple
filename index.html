@@ -24,8 +24,8 @@
             <div class="sidebar-title">Data Diri & Kontak</div>
             
             <div class="form-group">
-                <label>Nama Lengkap</label>
-                <input type="text" id="input-name" value="adi pratamajaya" oninput="updateCV()">
+                <label>Nama Lengkap (Sesuai KTP/Profesional)</label>
+                <input type="text" id="input-name" value="Adi Pratamajaya" oninput="updateCV()">
             </div>
             
             <div class="exp-grid">
@@ -70,10 +70,30 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Detail Pekerjaan (Gunakan tanda strip '-' untuk bullet baru)</label>
-                        <textarea class="exp-details" rows="4" oninput="updateCV()">- Menjalankan proses in-bound dan out-bound logistik dengan efisiensi tinggi.
-- Memastikan akurasi bin configuration di dalam warehouse.
-- Berpartisipasi aktif dalam implementasi SAP EWM AMIM-WM-WM First Mile.</textarea>
+                        <label>Detail Pekerjaan (Gunakan format bullet: - teks...)</label>
+                        <textarea class="exp-details" rows="4" oninput="updateCV()">- Menjalankan proses in-bound dan out-bound logistik dengan efisiensi tinggi.\n- Memastikan akurasi bin configuration di dalam warehouse.\n- Berpartisipasi aktif dalam implementasi SAP EWM AMIM-WM-WM First Mile.</textarea>
+                    </div>
+                </div>
+                
+                <div class="experience-block">
+                    <button class="btn-remove" onclick="hapusPengalaman(this)">Hapus</button>
+                    <div class="form-group">
+                        <label>Nama Perusahaan</label>
+                        <input type="text" class="exp-company" value="PT Sukanda Djaya" oninput="updateCV()">
+                    </div>
+                    <div class="exp-grid">
+                        <div class="form-group">
+                            <label>Jabatan / Posisi</label>
+                            <input type="text" class="exp-title" value="Warehouse Administration" oninput="updateCV()">
+                        </div>
+                        <div class="form-group">
+                            <label>Periode (Bulan Tahun)</label>
+                            <input type="text" class="exp-date" value="Mar 2024 - Jan 2026" oninput="updateCV()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Detail Pekerjaan (Gunakan format bullet: - teks...)</label>
+                        <textarea class="exp-details" rows="3" oninput="updateCV()">- Merekapitulasi data keluar masuk barang secara harian.\n- Melakukan stock opname rutin untuk mencocokkan data sistem dan fisik.</textarea>
                     </div>
                 </div>
             </div>
@@ -115,7 +135,6 @@
                         <div id="cv-skills" class="ats-text"></div>
                     </div>
                 </div>
-                
             </div>
 
             <button class="btn-download" onclick="downloadPDF()">Download ATS PDF Resume</button>
